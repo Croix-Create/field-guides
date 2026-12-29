@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labyrinth Sentinel guide</title>
+<meta name="claude:search" content="A guide to the Labyrinth and its Sentinel boss in Remnant 2, focused on Survivor difficulty, with routes to the Master Portal Key and the next biome. Practise hiding inside a rolling cube in a small playable trainer, follow a step-by-step fight plan, and count broken weak spots across attempts. Dark plum page with stone cubes and glowing white squares. Also a Remnant II walkthrough, cube boss helper or fight tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Big+Shoulders+Display:wght@800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#25142f;--deep:#180b20;--stone:#b7a9c4;--ink:#f6f0fa;--soft:#d3c5de;--hot:#ff7657;--line:#5b4269}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}h3{font-size:23px;margin-bottom:4px}
+p{margin:0 0 12px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.top{padding-block:24px 18px}.top p{margin:8px 0 0;color:var(--soft)}
+#scene{display:block;width:100%;height:auto;max-height:56vh;background:#8c78a0}
+.ctl{background:var(--deep);padding-block:18px 24px}
+#msg{min-height:3.1em;margin-bottom:10px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.pick label,.chk{min-height:44px;font:600 16px Barlow,system-ui,sans-serif}
+button{border:1px solid var(--stone);background:transparent;color:var(--ink);padding:8px 16px;border-radius:3px;cursor:pointer}
+button:hover{background:#3b2549}button.main{background:var(--ink);color:var(--deep);border-color:var(--ink)}button.main:hover{background:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.chk{display:flex;gap:10px;align-items:center;cursor:pointer}input{accent-color:var(--hot);width:20px;height:20px;flex:none;margin:0}
+.note{color:var(--soft);font-size:15px;margin-top:12px}
+.stone{background:var(--stone);color:#1d1026}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+.steps{list-style:none;margin:20px 0 0;padding:0}
+.steps li{border-top:1px solid #8a7799}.steps label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;padding:15px 0;cursor:pointer}
+.steps input{margin-top:3px;accent-color:#25142f}.steps span{display:block;max-width:72ch}.steps b{display:block;font-size:19px}
+.steps input:checked+span{opacity:.6}
+.go{margin:14px 0 0;padding-left:22px}.go li{margin-bottom:14px}.go b{display:block;font-size:19px}
+.track{background:var(--deep)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 18px}
+.pick label{display:flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.pick label:has(:checked){border-color:var(--ink);background:#3b2549}
+#pips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+#pips i{width:38px;height:38px;border-radius:3px;background:#fff;box-shadow:0 0 14px #d9a9ff;border:7px solid #7d4aa0}
+#pips i.x{background:#0e0613;border-color:#42304d;box-shadow:none}
+.big{font:800 clamp(38px,6vw,60px)/1 "Big Shoulders Display",Impact,sans-serif;margin:0}
+dl{margin:0}dt{font-weight:600;font-size:19px}dd{margin:0 0 18px;color:var(--soft)}
+.hotb{background:var(--hot);color:#240a05}
+.src{columns:2 300px;padding-left:20px;font-size:15px}.src li{margin-bottom:6px;break-inside:avoid}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band top"><div class="in"><h1>Beat the Labyrinth Sentinel on Survivor</h1>
+<p>Break 12 glowing squares. Never let a solid side of a cube land on you. A broken side is a hole you can hide in.</p>
+<p><a href="index.html#labyrinth-enemies">Golem counters, items and other worlds are in the Remnant 2 field guide</a></p></div></header>
+<main>
+<svg id="scene" viewBox="0 0 720 330" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Side view of a stone cube rolling along six tiles towards your character"></svg>
+<section class="band ctl"><div class="in">
+<p id="msg" role="status"></p>
+<div class="row">
+<button id="roll" class="main">Roll once</button><button id="auto" aria-pressed="false">Auto roll</button>
+<button id="left">Step left</button><button id="right">Step right</button><button id="shoot">Shoot</button><button id="reset">Reset</button>
+<label class="chk" for="hint"><input type="checkbox" id="hint" checked>Show safe tiles</label></div>
+<p class="note">Bright tiles are safe with the holes you have now, coral ones are fatal. The same side lands on the same tile each time. This is a simplified practice lane, not the arena's exact cube paths. Keys: left and right arrows, S to shoot, R to roll.</p>
+</div></section>
+
+<section class="band" id="key"><div class="in two"><div><h2>Can't reach the boss? Get the Master Portal Key</h2><ol class="go"><li><b>Find the shifting portal</b>From the Fractured Ingress checkpoint, face the big portal, go left under the stairs, clear the enemies, then turn right. If that way is shut, go the long way through the Entangled Gauntlet and the maze past the spiral staircase.</li><li><b>Wait for the right view</b>The portal's destination keeps changing. Enter only when you see a platform with a checkpoint crystal and a foggy wall. If you land elsewhere, go back and wait.</li><li><b>Shoot the orb in the Colosseum of Ruin</b>Touch the checkpoint, pass the fog wall and shoot the glowing orb above the altar. That starts the waves.</li><li><b>Beat the Elite Golem</b>Survive the golem waves, then aim for the big glowing sphere in its head. You also earn the Amplitude trait.</li><li><b>Take the Master Portal Key</b>A locked door in the arena opens, with the cube-shaped key inside. Fast travel to Fractured Ingress and use it on the mechanism in front of the big portal.</li></ol></div>
+<div><h2>After the boss, find the next biome</h2><ol class="go"><li><b>Reach the Inner Sanctum</b>Carry on past the Sentinel's arena to the next checkpoint and head for the stairs. Meet the Keeper, a giant eye, and watch the scene to the end.</li><li><b>Get the Biome Portal Key</b>You receive it there. It isn't used up, so one key works on every biome door.</li><li><b>Open a closed circular portal</b>Check the ones around Fractured Ingress and the Entangled Gauntlet. Guides also call them yellow doors. They lead to Losomn, N'Erud and Yaesha.</li><li><b>If you just finished a world</b>Go back to the Keeper to update your objective, then try a door you haven't opened yet.</li><li><b>Finish the set</b>The campaign runs one world, the Labyrinth, two more worlds, then Root Earth and the final boss.</li></ol></div></div>
+<div class="in"><p class="note">Red glitched doors don't open. Game Rant says the orb event may not appear in every playthrough, and suggests restarting the area if it's missing. I found no guide that says which door leads to which world.</p></div></section>
+
+<section class="band stone"><div class="in"><h2>Your fight plan</h2>
+<p>Tick these off as you learn them. The shot order follows DualShockers' route, which left the boss at about a quarter health before the last jump.</p>
+<ol class="steps" id="steps"></ol>
+<button id="clear" style="border-color:#1d1026;color:#1d1026;background:transparent">Clear ticks</button></div></section>
+
+<section class="band track"><div class="in"><h2>Count your weak spots</h2>
+<fieldset class="pick" id="diff" aria-label="Difficulty"></fieldset>
+<p class="big" id="left12"></p><p id="sub" class="note"></p>
+<div id="pips" aria-hidden="true"></div>
+<div class="row"><button id="hit" class="main">Spot broken</button><button id="undo">Undo</button><button id="died">I died, new attempt</button><button id="wipe">Reset record</button></div>
+<label class="chk" for="pre" style="margin-top:12px"><input type="checkbox" id="pre">I broke one early from the Leto's stash route</label>
+<p id="rec" class="note"></p></div></section>
+
+<section class="band"><div class="in two">
+<div><h2>What can hurt you</h2><dl>
+<dt>Rolling cubes: instant death</dt><dd>They move one tile at a time on a fixed path and ignore where you are. Armor doesn't help, and DualShockers reports that Challenger's prime perk won't save you either.</dd>
+<dt>Black energy balls</dt><dd>Fired by the floating cubes. One bullet destroys a ball, or sidestep it. Watch for cubes before you dodge.</dd>
+<dt>Hologram cube</dt><dd>Slow, but it covers a wide area and drains health while you're inside. Move away as soon as it appears.</dd>
+<dt>The gaps in the floor</dt><dd>A panicked roll can drop you off the edge. Look at the floor before you dodge.</dd></dl></div>
+<div><h2>What to bring</h2><dl>
+<dt>A fast or accurate gun</dt><dd>One hit breaks a spot and removes a set share of the boss's health, so gun damage and upgrades barely matter. The starting pistol works. An SMG is forgiving, and Deceit and Merciless are good at range.</dd>
+<dt>Light or medium armor</dt><dd>You need the movement. Armor can't stop a crush.</dd>
+<dt>Extended or Bandit mutator</dt><dd>Fewer reloads while you're lining up short windows.</dd>
+<dt>Leave behind</dt><dd>Melee weapons can't do this fight, and shotguns struggle with the range. The boss ignores status effects, so skip burn, bleed and similar builds.</dd></dl></div>
+</div></section>
+
+<section class="band hotb"><div class="in two"><div><h2>Break one spot before the fight</h2>
+<p>The hidden route towards Leto's stash passes behind one of the boss's cubes. Its weak spot can be shot from there, and it stays broken after you die, for the rest of that run.</p></div>
+<div><p>To look for it, start at the Fractured Ingress checkpoint and take the stairs to the right of the giant portal. At the top, take the first right and cross the broken bridge. Go behind the portal there, look over the edge and drop into the hidden portal below.</p>
+<p>The stash itself needs the Biome Portal Key, which you get after the boss. Guides differ on the exact path, so treat these directions as a starting point.</p></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>What you win</h2>
+<p>The Conflux Prism, a Tome of Knowledge, Lumenite Crystals and scrap. Guides list 5 or 6 Lumenite.</p>
+<p>Take the prism to McCabe in Ward 13 to craft the Cube Gun. Its Cube Shield mod absorbs up to 500 damage, then you can fire the cube at enemies.</p></div>
+<div><h2>Where guides disagree</h2>
+<p>Cube counts range from seven to eight. This page uses wiki.gg's eight, with 24 breakable sides: on Survivor, 12 start as holes and 12 are left to shoot. Those per-difficulty numbers come from that one wiki.</p>
+<p>No written guide I found maps every cube's path. Community tips agree on staying near the entrance first, then jumping the gap for the last spots.</p></div></div>
+<div class="in"><h3 style="margin-top:28px">Sources</h3><ul class="src">
+<li><a href="https://remnant2.wiki.gg/wiki/Labyrinth_Sentinel">Remnant 2 Wiki (wiki.gg)</a></li>
+<li><a href="https://remnant2.wiki.fextralife.com/Labyrinth_Sentinel">Fextralife wiki</a></li>
+<li><a href="https://www.dualshockers.com/remnant-2-how-to-defeat-labyrinth-sentinel/">DualShockers</a></li>
+<li><a href="https://gamerant.com/remnant-2-how-beat-labyrinth-sentinel/">Game Rant</a></li>
+<li><a href="https://www.gamepressure.com/remnant-ii/labyrinth-sentinel/zc10dc4">Gamepressure</a></li>
+<li><a href="https://whatifgaming.com/remnant-2-labyrinth-sentinel-boss-guide">What If Gaming</a></li>
+<li><a href="https://insane-games.com/1033-remnant-2-boss-guide-how-to-beat-the-labyrinth-sentinel.html">Insane Games</a></li>
+<li><a href="https://steamcommunity.com/app/1282100/discussions/0/3807282428846460783">Steam discussion</a></li>
+<li><a href="https://gamerant.com/remnant-2-how-beat-energy-event-get-master-portal-key/">Game Rant on the Master Portal Key</a></li>
+<li><a href="https://foggyproductions.com/guides/remnant-ii/topic/the-labyrinth-collectibles">Foggy Productions: The Labyrinth</a></li>
+<li><a href="https://gamerpillar.com/labyrinth-full-walkthrough-all-puzzles-secrets-items-remnant-2/">Gamer Pillar: Labyrinth walkthrough</a></li>
+<li><a href="https://remnant2.wiki.fextralife.com/Biome_Portal_Key">Fextralife: Biome Portal Key</a></li>
+<li><a href="https://www.shacknews.com/article/136381/ward-13-portal-remnant-2">Shacknews on the hidden portal</a> (from search results)</li>
+<li><a href="https://dotesports.com/general/news/remnant-2-how-to-find-letos-stash-the-agenda-trophy">Dot Esports on Leto's stash</a></li></ul>
+<p class="note">Unofficial fan guide. Not affiliated with Gunfire Games or Gearbox.</p></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k))}}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+/* ---- roll trainer: faces are top,right,bottom,left at tile 0 ---- */
+const S=120,F=290,N=6,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let g,timer=0,busy=false,run=0;
+const mod=n=>((n%4)+4)%4;
+const down=t=>mod(2-t);                    // face underneath when the cube is on tile t
+const fresh=()=>({c:0,d:1,p:3,f:['spot','spot','solid','hole'],dead:false,n:0});
+const say=t=>{$('msg').textContent=t};
+const facing=()=>g.p>g.c?mod(1-g.c):mod(3-g.c);
+function face(k,i){
+  const r=`rotate(${i*90})`;
+  if(k==='hole')return`<g transform="${r}"><path d="M-21-61V-20H21V-61Z" fill="#160a1d"/><path d="M-21-60V-20H21" fill="none" stroke="#6c5779" stroke-width="3"/></g>`;
+  if(k==='spot')return`<g transform="${r}"><rect x="-24" y="-60" width="48" height="16" fill="#a45be0"/><rect x="-16" y="-60" width="32" height="11" fill="#fff"/></g>`;
+  return`<path transform="${r}" d="M-40-52H40" stroke="#57435f" stroke-width="3"/>`;
+}
+function draw(a=0){
+  const lit=g.f.includes('spot'),tiles=[...Array(N)].map((_,t)=>{
+    const ok=g.f[down(t)]==='hole',c=!$('hint').checked?'#5a4467':ok?'#f6f0fa':'#ff7657';
+    return`<rect x="${t*S+3}" y="${F}" width="${S-6}" height="14" fill="${c}"/><rect x="${t*S+3}" y="${F+14}" width="${S-6}" height="26" fill="#37213f"/>`}).join('');
+  const px=g.d>0?(g.c+1)*S:g.c*S,x=g.p*S+60;
+  const man=g.dead?`<path d="M${x-22} ${F-3}h44" stroke="#ff7657" stroke-width="7" stroke-linecap="round"/>`
+   :`<g transform="translate(${x} ${F})"><path d="M-9 0L-6-15H6L9 0Z" fill="#241129"/><path d="M-9-13Q-10-28 0-28T9-13Z" fill="#ff7657"/><circle cy="-31" r="6" fill="#ffe3d6"/><path d="${g.p>=g.c?'M2-21H-17':'M-2-21H17'}" stroke="#160a1d" stroke-width="4"/></g>`;
+  $('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5f4a78"/><stop offset="1" stop-color="#c3a9c4"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9c8aa9"/><stop offset="1" stop-color="#6f5b7e"/></linearGradient></defs>
+  <rect x="-2000" width="4720" height="330" fill="url(#sky)"/>
+  <g fill="#a78fb1"><path d="M0 330V120h58v-40h64v90h50v160ZM560 330V150h50V60h72v110h38v160Z"/></g>
+  <g fill="#8d759b"><path d="M150 330V210h90v50h70v70ZM420 330V230h76v-36h70v136Z"/></g>
+  <g transform="translate(265 74) rotate(9)"><rect x="-36" y="-36" width="72" height="72" fill="#6c557c"/><path d="M-36-36h72l-14 14h-44v44l-14 14Z" fill="#8d779c"/><rect x="-11" y="-11" width="22" height="22" fill="#fff" stroke="#b36bea" stroke-width="6"/></g>
+  <g transform="translate(480 52) rotate(-14)"><rect x="-25" y="-25" width="50" height="50" fill="#745d85"/><path d="M-25-25h50l-10 10h-30v30l-10 10Z" fill="#9480a2"/><rect x="-8" y="-8" width="16" height="16" fill="#160a1d"/></g>
+  <rect x="-2000" y="${F}" width="4720" height="40" fill="#2a1833"/>${tiles}
+  <g transform="rotate(${a*90*g.d} ${px} ${F}) translate(${g.c*S+60} ${F-60}) rotate(${g.c*90})"><rect x="-60" y="-60" width="120" height="120" fill="url(#st)" stroke="${lit?'#b36bea':'#4c3957'}" stroke-width="4"/>${g.f.map(face).join('')}</g>${man}`;
+  for(const b of['roll','shoot','left','right'])$(b).disabled=g.dead;
+}
+function land(){
+  g.c+=g.d;g.n++;
+  const hole=g.f[down(g.c)]==='hole';
+  if(g.c===g.p){
+    if(hole)say('Safe. The hole landed over you. Hold still until the cube rolls off.');
+    else{g.dead=true;stop();say('Crushed. A solid side landed on your tile. Reset, then break that side or stand on a bright tile.')}
+  }
+  if(g.c===N-1)g.d=-1;else if(g.c===0)g.d=1;
+  if(!g.dead&&g.c!==g.p)hintMsg();
+  draw();
+}
+function hintMsg(){
+  const t=g.c+g.d,ok=g.f[down(t)]==='hole';
+  if(t===g.p)say(ok?'Next roll lands on you with a hole. Stay put.':g.f[down(t)]==='spot'?'Next roll lands on you. Shoot the white square now, or move.':'Next roll lands on you with a solid side. Move away.');
+  else say(g.f.includes('spot')?'Shoot the white square when it faces you. The hole it leaves becomes a hiding place.':'Both spots are broken, so this cube has stopped glowing. In the fight, move on to the next cube.');
+}
+function roll(){
+  if(busy||g.dead)return;
+  if(still)return land();
+  busy=true;const id=++run,t0=performance.now();
+  const tick=t=>{if(id!==run)return;const a=Math.max(0,Math.min(1,(t-t0)/520));if(a<1){draw(a*a);requestAnimationFrame(tick)}else{busy=false;land()}};
+  requestAnimationFrame(tick);
+}
+function stop(){clearInterval(timer);timer=0;$('auto').textContent='Auto roll';$('auto').setAttribute('aria-pressed','false')}
+function move(d){
+  if(busy||g.dead)return;
+  if(g.c===g.p)return say("You're inside the cube. Hold still until it rolls off.");
+  const p=g.p+d;if(p<0||p>=N)return;
+  if(p===g.c)return say('The cube is on that tile.');
+  g.p=p;hintMsg();draw();
+}
+function shoot(){
+  if(busy||g.dead)return;
+  if(g.c===g.p)return say("You can't hit a spot from inside the cube.");
+  const i=facing();
+  if(g.f[i]!=='spot')return say(g.f[i]==='hole'?'That side is already open.':'No weak spot on that side. Wait for the cube to turn.');
+  g.f[i]='hole';hintMsg();draw();
+}
+function reset(){stop();run++;busy=false;g=fresh();say('You are on a bright tile. Roll the cube three times without moving and watch the hole land over you.');draw()}
+$('roll').onclick=roll;$('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);$('shoot').onclick=shoot;$('reset').onclick=reset;$('hint').onchange=()=>{if(!busy)draw()};
+$('auto').onclick=()=>{if(timer)return stop();if(g.dead)reset();timer=setInterval(roll,1700);$('auto').textContent='Pause';$('auto').setAttribute('aria-pressed','true');roll()};
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;
+  const f={ArrowLeft:()=>move(-1),ArrowRight:()=>move(1),s:shoot,r:roll}[e.key.length===1?e.key.toLowerCase():e.key];
+  if(f){e.preventDefault();f()}
+});
+reset();
+
+/* ---- plan ---- */
+const plan=[
+['learn','Use a throwaway attempt to watch','Cube paths never change. Learn where the first ground cube turns and which tiles its holes land on.'],
+['front','Shoot the floating cube in front of you','Take whichever white square is showing as you enter. It turns slowly, so you may only get one for now.'],
+['ground','Break the ground cube rolling towards you','Hit its exposed squares early, then use the holes as cover when it reaches you.'],
+['above','Finish the cube above, then look right','Take the second square overhead, then one on the floating cube and one on the ground cube to your right.'],
+['turn','Turn around and take cover again','Hide under the first ground cube, then shoot the floating cube on the far side.'],
+['jump','Jump the gap for the last spots','Go only when the nearby ground cube is moving away. Only cubes that still glow purple have squares left.'],
+['calm','Stay patient on the last two','Most deaths are crushes, not chip damage. Wait for the square to turn to you instead of chasing it.']];
+let done=load('sentinel-steps',{});
+const steps=()=>{$('steps').innerHTML=plan.map(([k,h,t])=>`<li><label for="st-${k}"><input type="checkbox" id="st-${k}" data-k="${k}"${done[k]?' checked':''}><span><b>${h}</b>${t}</span></label></li>`).join('')};
+$('steps').onchange=e=>{done[e.target.dataset.k]=e.target.checked;save('sentinel-steps',done)};
+$('clear').onclick=()=>{done={};save('sentinel-steps',done);steps()};
+steps();
+
+/* ---- tracker ---- */
+const D={Survivor:12,Veteran:16,Nightmare:20,Apocalypse:24};
+let T=load('sentinel-track',{d:'Survivor',hit:0,pre:false,tries:{},best:{},wins:{}});
+if(!D[T.d])T.d='Survivor';
+$('diff').innerHTML=Object.keys(D).map(k=>`<label for="d-${k}"><input type="radio" name="d" id="d-${k}" value="${k}"${k===T.d?' checked':''}>${k}</label>`).join('');
+function track(){
+  const n=D[T.d],base=T.pre?1:0,b=Math.min(n,T.hit+base),l=n-b;
+  $('left12').textContent=l?`${l} left to break`:'Sentinel down';
+  $('sub').textContent=`${T.d}: ${n} to shoot, ${24-n} sides already open. If each spot is worth the same, one is about ${(100/n).toFixed(1).replace('.0','')}% of its health.`;
+  $('pips').innerHTML=[...Array(n)].map((_,i)=>`<i${i<b?' class="x"':''}></i>`).join('');
+  $('hit').disabled=!l;$('undo').disabled=!T.hit;$('died').textContent=l?'I died, new attempt':'Start a new fight';$('pre').checked=T.pre;
+  $('rec').textContent=`${T.d} record: ${T.tries[T.d]||0} deaths, ${T.wins[T.d]||0} wins, best attempt ${Math.max(T.best[T.d]||0,b)} of ${n} broken. Saved in this browser only.`;
+  save('sentinel-track',T);
+}
+$('diff').onchange=e=>{T.d=e.target.value;T.hit=0;track()};
+$('hit').onclick=()=>{T.hit++;track()};$('undo').onclick=()=>{T.hit--;track()};
+$('pre').onchange=e=>{T.pre=e.target.checked;T.hit=Math.min(T.hit,D[T.d]-(T.pre?1:0));track()};
+$('died').onclick=()=>{const b=T.hit+(T.pre?1:0),k=b>=D[T.d]?'wins':'tries';T[k][T.d]=(T[k][T.d]||0)+1;T.best[T.d]=Math.max(T.best[T.d]||0,b);T.hit=0;track()};
+$('wipe').onclick=()=>{T.tries={...T.tries,[T.d]:0};T.wins={...T.wins,[T.d]:0};T.best={...T.best,[T.d]:0};T.hit=0;track()};
+track();
+}
+</script></body></html>

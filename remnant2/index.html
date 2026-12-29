@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remnant 2 field guide</title>
+<meta name="claude:search" content="A Remnant 2 companion covering Losomn and the One True King, N'Erud and the Labyrinth. Pick a world, then see where to go next, boss tells and counters, boss variations and their loot, enemy weak spots, and a tickable item checklist. Search covers every world at once. Each world has its own colours and illustration. Also a Remnant II walkthrough, boss guide or collectibles tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600&family=Saira+Extra+Condensed:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#260b10;--deep:#170508;--ink:#f8ece0;--soft:#dcc0b0;--line:#5d2a2c;--hot:#f0b13c;--on:#241300;--sky:#8e1f22;--far:#5d1419;--near:#2f0a0f}
+[data-w=nerud]{--bg:#0f1b1a;--deep:#081110;--ink:#e6f0eb;--soft:#aabdb6;--line:#2f4742;--hot:#ff6a3c;--on:#1f0800;--sky:#a9bdb5;--far:#7f968d;--near:#1c322e}
+[data-w=labyrinth]{--bg:#25142f;--deep:#180b20;--ink:#f6f0fa;--soft:#cdbedb;--line:#503a5e;--hot:#d79bff;--on:#1f0830;--sky:#8c78a0;--far:#6c557c;--near:#37213f}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Extra Condensed",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(29px,4vw,38px)}h3{font-size:24px}
+p{margin:0 0 10px;max-width:70ch}a{color:inherit;text-underline-offset:3px}[hidden]{display:none!important}
+.p{padding-inline:max(4vw,16px)}.in{max-width:1180px;margin:auto}
+.top{background:var(--deep);padding-block:10px}.top .in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.worlds{display:flex;gap:6px;flex:1 1 300px}.worlds a{flex:1;text-align:center;text-decoration:none;font-weight:600;padding:10px 8px;min-height:44px;border:1px solid var(--line);border-radius:3px}
+.worlds a[aria-current]{background:var(--ink);color:var(--deep)}
+input,select,button{font:inherit;min-height:44px;border:1px solid var(--soft);border-radius:3px;background:var(--bg);color:var(--ink);padding:8px 12px}
+input[type=search]{flex:1 1 260px}button{cursor:pointer;font-weight:600}
+input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--hot);flex:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#art{display:block;width:100%;height:clamp(190px,34vh,330px);background:var(--sky)}
+.head{padding-block:20px}.head p{margin:8px 0 0;color:var(--soft)}
+.tabs{position:sticky;top:0;z-index:2;background:var(--deep);border-block:1px solid var(--line)}
+.tabs .in{display:flex}.tabs a{flex:1;text-align:center;padding:14px 4px;font-weight:600;text-decoration:none;border-bottom:4px solid transparent}
+.tabs a[aria-current]{border-color:var(--hot)}
+main{padding-block:28px 56px}.sec{margin-bottom:40px}.soft{color:var(--soft)}
+.steps{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 40px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding:12px 0 12px 44px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;font:700 32px/1 "Saira Extra Condensed",Impact,sans-serif;color:var(--hot)}
+.steps b,.warn b{display:block;font-size:18px}
+.warn{background:var(--hot);color:var(--on);padding:22px max(4vw,16px);margin-inline:calc(-1*max(4vw,16px))}
+.warn ul{list-style:none;margin:12px auto 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 36px}
+table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:start;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600}
+td:nth-child(2) b,.loot{color:var(--hot)}
+details.b{border-top:1px solid var(--line)}summary{cursor:pointer;list-style:none;padding:13px 0;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}
+summary::-webkit-details-marker{display:none}summary::after{content:"Open";margin-left:auto;font-size:14px;text-decoration:underline;text-underline-offset:3px}details[open]>summary::after{content:"Close"}
+summary span{color:var(--soft);font-size:15px}
+.body{padding:2px 0 24px}.weak{font-size:18px;font-weight:600}.weak span{color:var(--soft);font-weight:400}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px 44px;margin-top:14px}
+.mv{list-style:none;margin:0;padding:0}.mv li{padding:8px 0;border-top:1px solid var(--line)}.mv b{display:block}
+.en{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}.en article{border-top:1px solid var(--line);padding:14px 0 18px}.en p{margin:4px 0 0}.en h3 small{font:400 15px Saira,sans-serif;color:var(--soft);margin-left:8px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}.chk{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}
+.bar{height:10px;background:var(--line)}.bar i{display:block;height:100%;background:var(--hot)}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr);border-top:1px solid var(--line)}.it>label{padding-top:14px;cursor:pointer}.it summary b{font-size:17px}
+.it ol,.it .one{margin:0 0 16px;max-width:74ch}.it ol{padding-left:22px}.got summary b{text-decoration:line-through;text-decoration-color:var(--hot)}
+.grp{margin-top:30px}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:14px 0 26px}figure{margin:0}figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--deep)}figcaption{padding-top:6px;font-size:15px;color:var(--soft)}.body>.pics{max-width:760px;margin-bottom:0}
+.src{columns:2 280px;padding-left:20px;font-size:15px}
+@media(max-width:600px){main .pics:not(.body>.pics){grid-template-columns:1fr 1fr;gap:12px}table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:8px 0}td{border:0;padding:1px 0}.tabs a{font-size:15px}}
+</style></head><body data-w="losomn">
+<header class="p top"><div class="in"><a href="../index.html" style="padding:10px 0">All guides</a><nav class="worlds" id="worlds" aria-label="Worlds"></nav><input type="search" id="q" placeholder="Search every world" aria-label="Search bosses, enemies and items in every world"></div></header>
+<svg id="art" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" role="img"></svg>
+<div class="p head"><div class="in"><h1 id="h"></h1><p id="lead"></p></div></div>
+<nav class="p tabs" aria-label="Guide sections"><div class="in" id="tabs"></div></nav>
+<main class="p"><div class="in" id="view">Loading the guide</div></main>
+<script src="pics.js"></script><script src="losomn.js"></script><script src="nerud.js"></script><script src="labyrinth.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),W=window.WORLDS,E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const V=[['next','Next steps'],['bosses','Bosses'],['enemies','Enemies'],['items','Items']],order=['losomn','nerud','labyrinth'];
+const art={
+losomn:['The One True King with his hammer under a pale moon, in front of palace towers',`<circle cx="600" cy="140" r="122" fill="#f3d9b0"/><circle cx="560" cy="110" r="22" fill="#e2bf90"/><circle cx="650" cy="180" r="30" fill="#e2bf90"/>
+<path fill="var(--far)" d="M0 330V190h50l22-90 22 90h60v-60h40l26-104 26 104h34v80h90v-40l20-70 20 70v160H0ZM1200 330V180h-60l-22-96-22 96h-50v-50h-44l-28-112-28 112h-30v90h-90v-50l-20-70-20 70v160Z"/>
+<path fill="var(--near)" d="M0 330V282Q200 250 420 288Q600 262 790 288Q1000 250 1200 280V330Z"/>
+<path fill="#170508" d="M548 330L536 214Q540 168 580 158L572 118Q600 96 628 118L620 158Q662 168 666 214L654 330Z"/>
+<path fill="#f0b13c" d="M570 122L562 82 582 102 600 72 618 102 638 82 630 122Q600 106 570 122Z"/><path d="M594 126h12l-3 26h-6Z" fill="#ff5a3c"/>
+<path d="M660 206L742 96" stroke="#170508" stroke-width="26" stroke-linecap="round"/><path d="M700 210L770 44" stroke="#0d0204" stroke-width="13"/><path d="M718 24l84 34-26 62-84-34Z" fill="#170508"/><path d="M718 24l84 34-6 14-84-34Z" fill="#f0b13c"/>
+<path d="M544 206L506 268" stroke="#170508" stroke-width="26" stroke-linecap="round"/>`],
+nerud:["A black hole above the ruined towers of N'Erud",`<circle cx="600" cy="150" r="225" fill="var(--far)" opacity=".5"/><g transform="rotate(-9 600 150)"><ellipse cx="600" cy="150" rx="330" ry="44" fill="#ff5a2b"/><ellipse cx="600" cy="150" rx="270" ry="26" fill="#ffd9c4"/></g><circle cx="600" cy="150" r="108" fill="#ffd9c4"/><circle cx="600" cy="150" r="100" fill="#ff5a2b"/><circle cx="600" cy="150" r="91" fill="#070d0c"/><path d="M273 203Q600 228 925 99Q880 146 610 194Q400 228 273 203Z" fill="#ff5a2b"/>
+<path fill="var(--far)" d="M0 330V210h60l14-90 14 90h70v-30h90l22-110 22 110v60h360v-50l18-60 18 60v60h170v-30h60l16-120 16 120h290v120Z"/><path fill="var(--near)" d="M0 330V262Q90 246 170 280V180h16v-40h26v40h18v106Q360 262 470 298Q640 266 790 300V230h34v-24h40v24h28v64Q1000 262 1090 286V160l24-24 24 24v118H1200V330Z"/><path d="M198 148v32M842 214v16M1114 160v60" stroke="#ff5a2b" stroke-width="5"/>`],
+labyrinth:['Giant stone cubes with glowing white squares rolling through the Labyrinth',`<path fill="#a78fb1" d="M0 330V120h90V60h110v110h80v160ZM920 330V150h80V50h110v90h90v190Z"/><path fill="var(--far)" d="M240 330V210h130v50h100v70ZM720 330V230h120v-36h110v136Z"/>
+<g transform="translate(600 180)"><rect x="-100" y="-100" width="200" height="200" fill="#5a4368"/><path d="M-100-100H100L70-70H-70V70L-100 100Z" fill="#a08bb0"/><rect x="-34" y="-34" width="68" height="68" fill="#a45be0"/><rect x="-22" y="-22" width="44" height="44" fill="#fff"/></g>
+<g transform="translate(350 96) rotate(12)"><rect x="-46" y="-46" width="92" height="92" fill="#5f4870"/><path d="M-46-46H46L32-32H-32V32L-46 46Z" fill="#9882a8"/><rect x="-14" y="-14" width="28" height="28" fill="#fff" stroke="#a45be0" stroke-width="8"/></g>
+<g transform="translate(850 84) rotate(-14)"><rect x="-38" y="-38" width="76" height="76" fill="#5f4870"/><path d="M-38-38H38L26-26H-26V26L-38 38Z" fill="#9882a8"/><rect x="-14" y="-14" width="28" height="28" fill="#160a1d"/></g><path fill="var(--near)" d="M0 280H1200V330H0Z"/>`]};
+let w='losomn',v='next',type='',hide=false;
+const key=k=>k==='nerud'?'nerud-found':'found-'+k,store={};
+for(const k of order){try{store[k]=JSON.parse(localStorage.getItem(key(k)))||{}}catch{store[k]={}}}
+const id=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const table=(h,r)=>`<table><thead><tr>${h.map(x=>`<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((c,i)=>`<td>${i===1?`<b>${E(c)}</b>`:E(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const pics=(k,at)=>{const p=(window.PICS?.[k]||[]).filter(x=>x.at===at);return p.length?`<div class="pics">${p.map(x=>`<figure><a href="img/${x.f}.webp" target="_blank" rel="noopener"><img src="img/${x.f}.webp" alt="${E(x.c)}" width="1280" height="720" loading="lazy"></a><figcaption>${E(x.c)}</figcaption></figure>`).join('')}</div>`:''};
+const boss=(b,open,k)=>`<details class="b"${open?' open':''}><summary><h3>${E(b.n)}</h3><span>${k?E(W[k].name)+', ':''}${E(b.tag)}</span></summary><div class="body"><p class="weak"><span>Weak spot:</span> ${E(b.weak)}</p><p>${E(b.tip)} <span class="soft">Found at: ${E(b.where)}.</span></p>${pics(k||w,b.n)}<div class="two">${b.moves.length?`<div><h3>When you see this</h3><ul class="mv">${b.moves.map(m=>`<li><b>${E(m[0])}</b>${E(m[1])}</li>`).join('')}</ul></div>`:''}<div><h3>Variations and loot</h3>${table(b.varh||['How','You get','Makes or means'],b.vars)}${b.note?`<p style="margin-top:12px">${E(b.note)}</p>`:''}${b.link?`<p style="margin-top:12px"><a href="${E(b.link[1])}">${E(b.link[0])}</a></p>`:''}</div></div></div></details>`;
+const enemy=(e,k)=>`<article><h3>${E(e[0])}<small>${k?E(W[k].name)+', ':''}${E(e[1])}</small></h3><p><b class="loot">Shoot:</b> ${E(e[2])}</p><p><b>Watch for:</b> ${E(e[3])}</p><p><b>Counter:</b> ${E(e[4])}</p></article>`;
+const item=(x,k,lab)=>{const i=id(x[0]),g=store[k][i];return`<div class="it${g?' got':''}"><label for="c-${k}-${i}"><input type="checkbox" id="c-${k}-${i}" data-k="${k}" data-i="${i}"${g?' checked':''} aria-label="Found ${E(x[0])}"></label><details><summary><b>${E(x[0])}</b><span>${lab?E(W[k].name)+', ':''}${E(x[1])}, ${E(x[2])}</span></summary>${x[3].length>1?`<ol>${x[3].map(s=>`<li>${E(s)}</li>`).join('')}</ol>`:`<p class="one">${E(x[3][0])}</p>`}</details></div>`};
+const all=k=>W[k].items.flatMap(g=>g[3]);
+const count=()=>{const a=all(w),n=a.filter(x=>store[w][id(x[0])]).length;return[n,a.length]};
+const views={
+next:d=>`<section class="sec"><h2>${E(d.next.title)}</h2><ol class="steps">${d.next.steps.map(s=>`<li><b>${E(s[0])}</b>${E(s[1])}</li>`).join('')}</ol>${pics(w,"next")}</section>${d.choices?`<section class="sec"><h2>${E(d.choices.title)}</h2>${table(['Choice','Reward','What happens'],d.choices.rows.map(r=>[r[0],r[2],r[1]]))}</section>`:''}<section class="warn sec"><h2>Easy to miss</h2><ul>${d.warn.map(s=>`<li><b>${E(s[0])}</b>${E(s[1])}</li>`).join('')}</ul></section>${d.extra.map(x=>`<section class="sec"><h2>${E(x.t)}</h2><p class="soft">${E(x.p)}</p>${table(x.h,x.r)}</section>`).join('')}<section><h2>Sources</h2><ul class="src">${[...d.src,...(window.PIC_SOURCES||[])].map(s=>`<li><a href="${E(s[1])}">${E(s[0])}</a></li>`).join('')}</ul><p class="soft">Screenshots belong to Gunfire Games and Gearbox. The rest is compiled from player guides, some unfinished or older than the latest patch, and not tested in game. Unofficial, and not affiliated with Gunfire Games or Gearbox.</p></section>`,
+bosses:d=>`<h2>Bosses and their variations</h2><p class="soft">Open a boss for its tells, counters and every kill or choice that changes the reward.</p>${d.bosses.map((b,i)=>boss(b,i===0)).join('')}`,
+enemies:d=>`<h2>Enemies and counters</h2><p class="soft">Weak spots and attacks come from the wiki, which gives few tactics. Most counters are my reading of those attacks.</p>${pics(w,"enemies")}<div class="en">${d.enemies.map(e=>enemy(e)).join('')}</div>`,
+items:d=>{const ty=[...new Set(all(w).map(x=>x[1]))].sort(),[n,t]=count();return`<h2>Items to collect</h2><div class="tools"><select id="type" aria-label="Item type"><option value="">All types</option>${ty.map(x=>`<option${x===type?' selected':''}>${E(x)}</option>`).join('')}</select><label class="chk" for="hide"><input type="checkbox" id="hide"${hide?' checked':''}>Hide found</label></div><div class="bar"><i id="fill" style="width:${n/t*100}%"></i></div><p class="soft" id="cnt" role="status">${n} of ${t} found. Saved in this browser only.</p>${d.items.map(g=>{const r=g[3].filter(x=>(!type||x[1]===type)&&!(hide&&store[w][id(x[0])]));return r.length?`<section class="grp"><h2>${E(g[1])}</h2><p class="soft">${E(g[2])}</p>${r.map(x=>item(x,w)).join('')}</section>`:''}).join('')||'<p>Nothing left to show here.</p>'}`}};
+function search(q){
+  const hit=o=>JSON.stringify(o).toLowerCase().includes(q),B=[],N=[],I=[];
+  for(const k of order){for(const b of W[k].bosses)if(hit([b.n,b.where,b.vars,b.tag]))B.push(boss(b,false,k));for(const e of W[k].enemies)if(hit(e))N.push(enemy(e,k));for(const x of all(k))if(hit(x))I.push(item(x,k,true))}
+  return`<p role="status">${B.length+N.length+I.length} results in every world</p>${B.length?`<section class="sec"><h2>Bosses</h2>${B.join('')}</section>`:''}${N.length?`<section class="sec"><h2>Enemies</h2><div class="en">${N.join('')}</div></section>`:''}${I.length?`<section><h2>Items</h2>${I.join('')}</section>`:''}${B.length+N.length+I.length?'':'<p>Try a shorter word, or part of the name.</p>'}`;
+}
+function draw(){
+  const d=W[w],q=$('q').value.trim().toLowerCase().replace(/’/g,"'");
+  document.body.dataset.w=w;document.documentElement.dataset.w=w;
+  $('worlds').innerHTML=order.map(k=>`<a href="#${k}-${v}"${k===w?' aria-current="true"':''}>${E(W[k].name)}</a>`).join('');
+  $('tabs').innerHTML=V.map(([k,n])=>`<a href="#${w}-${k}"${k===v&&!q?' aria-current="page"':''}>${n}</a>`).join('');
+  $('art').innerHTML=art[w][1];$('art').setAttribute('aria-label',art[w][0]);$('h').textContent=d.title;$('lead').textContent=d.lead;
+  $('view').innerHTML=q?search(q):views[v](d);
+}
+function route(){const m=location.hash.slice(1).split('-');const nw=order.includes(m[0])?m[0]:w,nv=V.some(x=>x[0]===m[1])?m[1]:v;if(nw!==w)type='';w=nw;v=nv;$('q').value='';draw();const t=document.querySelector('.tabs');if(scrollY>t.offsetTop)scrollTo(0,$('view').getBoundingClientRect().top+scrollY-90)}
+addEventListener('hashchange',route);
+$('tabs').onclick=$('worlds').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash&&$('q').value){e.preventDefault();$('q').value='';draw()}};
+$('q').oninput=draw;
+$('view').addEventListener('change',e=>{const t=e.target;
+  if(t.id==='type'){type=t.value;draw()}else if(t.id==='hide'){hide=t.checked;draw()}
+  else if(t.dataset.i){const s=store[t.dataset.k];if(t.checked)s[t.dataset.i]=1;else delete s[t.dataset.i];try{localStorage.setItem(key(t.dataset.k),JSON.stringify(s))}catch{}
+    t.closest('.it').classList.toggle('got',t.checked);if($('fill')){const[n,c]=count();$('fill').style.width=n/c*100+'%';$('cnt').textContent=`${n} of ${c} found. Saved in this browser only.`}}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,w,v,type,hide}));
+const boot=s=>{if(s?.w){w=s.w;v=s.v;type=s.type;hide=s.hide;$('q').value=s.q||'';draw()}else route()};
+route();hot?.ready?.(s=>{if(s?.w)boot(s)});
+}
+</script></body></html>

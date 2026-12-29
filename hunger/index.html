@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hunger Guide</title>
+  <meta name="hg-web" content="1">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="img/brand/logo.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="booting">
+  <header class="topbar">
+    <button class="menu-btn" type="button" data-act="nav-toggle" aria-label="Open the menu" aria-controls="nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </button>
+    <a class="logo" href="#/" aria-label="Hunger Guide home">
+      <img src="img/brand/logo.webp" alt="HUNGER" width="128" height="24">
+      <span class="logo-sub">Field guide</span>
+    </a>
+    <div id="topbar-living" class="topbar-living"></div>
+    <div id="topbar-profs" class="topbar-profs"></div>
+    <div class="search">
+      <svg class="search-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+      <input id="search" type="search" placeholder="Search items, Living, Hunger, masteries…" autocomplete="off" spellcheck="false" aria-label="Search the guide">
+      <kbd class="search-kbd">/</kbd>
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <nav id="nav" aria-label="Guide sections"></nav>
+      <a class="sidebar-foot" href="../index.html">All guides</a>
+      <div class="sidebar-foot" id="save-status">Loading…</div>
+    </aside>
+    <div class="nav-scrim" data-act="nav-close" hidden></div>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
