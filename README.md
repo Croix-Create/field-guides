@@ -1,4 +1,4 @@
-# Field guides
+# Breezlebub's Guide
 
 Two fan-made game guides behind one start page. Plain HTML, CSS and JavaScript, with no build step.
 

@@ -1,8 +1,9 @@
-// Official screenshots. at: next, enemies, or the exact name of a boss. Sizes are 1280 px wide.
+// Official screenshots, plus our own of the Jester. at: next, enemies, or the exact name of a boss. Sizes are 1280 px wide.
 window.PICS={
 losomn:[
 {f:"losomn-palace-road",at:"next",c:"The road to the palace"},
 {f:"losomn-nimue",at:"next",c:"Nimue, chained at the base of her tower"},
+{f:"losomn-jester-quill",at:"next",c:"The Jester in the Beatific Palace basement, handing over the Magic Quill"},
 {f:"losomn-ritualist",at:"next",c:"The Ritualist, the class the Ragged Poppet unlocks"},
 {f:"losomn-throne-fighter",at:"Bruin, Blade of the King",c:"Probably Bruin. Steam doesn't name him, but the skull at his waist fits."},
 {f:"losomn-imposter-king",at:"Faelin",c:"From the developers' post on the Imposter King, who split into Faelin and Faerin"},
