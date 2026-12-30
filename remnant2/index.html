@@ -60,13 +60,7 @@ summary span{color:var(--soft);font-size:15px}
 const $=i=>document.getElementById(i),W=window.WORLDS,E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const V=[['next','Next steps'],['bosses','Bosses'],['enemies','Enemies'],['items','Items']],order=['losomn','nerud','labyrinth'];
 const art={
-losomn:['The One True King with his hammer under a pale moon, in front of palace towers',`<circle cx="600" cy="140" r="122" fill="#f3d9b0"/><circle cx="560" cy="110" r="22" fill="#e2bf90"/><circle cx="650" cy="180" r="30" fill="#e2bf90"/>
-<path fill="var(--far)" d="M0 330V190h50l22-90 22 90h60v-60h40l26-104 26 104h34v80h90v-40l20-70 20 70v160H0ZM1200 330V180h-60l-22-96-22 96h-50v-50h-44l-28-112-28 112h-30v90h-90v-50l-20-70-20 70v160Z"/>
-<path fill="var(--near)" d="M0 330V282Q200 250 420 288Q600 262 790 288Q1000 250 1200 280V330Z"/>
-<path fill="#170508" d="M548 330L536 214Q540 168 580 158L572 118Q600 96 628 118L620 158Q662 168 666 214L654 330Z"/>
-<path fill="#f0b13c" d="M570 122L562 82 582 102 600 72 618 102 638 82 630 122Q600 106 570 122Z"/><path d="M594 126h12l-3 26h-6Z" fill="#ff5a3c"/>
-<path d="M660 206L742 96" stroke="#170508" stroke-width="26" stroke-linecap="round"/><path d="M700 210L770 44" stroke="#0d0204" stroke-width="13"/><path d="M718 24l84 34-26 62-84-34Z" fill="#170508"/><path d="M718 24l84 34-6 14-84-34Z" fill="#f0b13c"/>
-<path d="M544 206L506 268" stroke="#170508" stroke-width="26" stroke-linecap="round"/>`],
+losomn:['The Jester juggling skulls in the Beatific Palace basement','<image href="img/losomn-jester-banner.webp" width="1200" height="330"/>'],
 nerud:["A black hole above the ruined towers of N'Erud",`<circle cx="600" cy="150" r="225" fill="var(--far)" opacity=".5"/><g transform="rotate(-9 600 150)"><ellipse cx="600" cy="150" rx="330" ry="44" fill="#ff5a2b"/><ellipse cx="600" cy="150" rx="270" ry="26" fill="#ffd9c4"/></g><circle cx="600" cy="150" r="108" fill="#ffd9c4"/><circle cx="600" cy="150" r="100" fill="#ff5a2b"/><circle cx="600" cy="150" r="91" fill="#070d0c"/><path d="M273 203Q600 228 925 99Q880 146 610 194Q400 228 273 203Z" fill="#ff5a2b"/>
 <path fill="var(--far)" d="M0 330V210h60l14-90 14 90h70v-30h90l22-110 22 110v60h360v-50l18-60 18 60v60h170v-30h60l16-120 16 120h290v120Z"/><path fill="var(--near)" d="M0 330V262Q90 246 170 280V180h16v-40h26v40h18v106Q360 262 470 298Q640 266 790 300V230h34v-24h40v24h28v64Q1000 262 1090 286V160l24-24 24 24v118H1200V330Z"/><path d="M198 148v32M842 214v16M1114 160v60" stroke="#ff5a2b" stroke-width="5"/>`],
 labyrinth:['Giant stone cubes with glowing white squares rolling through the Labyrinth',`<path fill="#a78fb1" d="M0 330V120h90V60h110v110h80v160ZM920 330V150h80V50h110v90h90v190Z"/><path fill="var(--far)" d="M240 330V210h130v50h100v70ZM720 330V230h120v-36h110v136Z"/>
