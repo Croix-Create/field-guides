@@ -220,7 +220,7 @@ export function viewItem(id) {
         ${it.flavour ? `<p class="flavour">${esc(it.flavour)}</p>` : ''}
         ${it.profession ? `<p class="muted small">${esc(p.name)} ${it.level} · ${mine
           ? (unlocked(it) ? '<span class="ok-text">you have this unlocked</span>' : `you need ${it.level - lvl(it.profession)} more level(s)`)
-          : `${esc(active()?.name || 'You')} doesn’t have ${esc(p.name)}`}</p>` : ''}
+          : `${active() ? `${esc(active().name)} doesn’t` : 'You don’t'} have ${esc(p.name)}`}</p>` : ''}
       </div>
     </header>
 

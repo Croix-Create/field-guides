@@ -1,6 +1,6 @@
 # Breezlebub's Guide
 
-Two fan-made game guides behind one start page. Plain HTML, CSS and JavaScript, with no build step.
+Two fan-made game guides behind one start page. Plain HTML, CSS and JavaScript. `build.mjs` turns every guide section into its own page so search engines can find it.
 
 - `index.html`: the start page
 - `hunger/`: guide to HUNGER (characters, builds, professions, quests, maps)
@@ -8,11 +8,12 @@ Two fan-made game guides behind one start page. Plain HTML, CSS and JavaScript, 
 
 ## Run it
 
-The Hunger guide loads its data from files, so open the folder through a small web server:
+Build the site into `dist/`, then open it through a small web server (needs Node 22):
 
-    python3 -m http.server 8080
+    node build.mjs
+    python3 -m http.server 8080 -d dist
 
-Then go to http://localhost:8080. Any static host works too. Progress is saved in the browser.
+Then go to http://localhost:8080. Netlify runs the same build on every push. Only the live site (`main`) may appear in search results. Progress is saved in the browser.
 
 ## Update it
 
